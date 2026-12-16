@@ -1,0 +1,12 @@
+workflows:
+  upload_ipa_to_appstore:
+    name: 上传已有IPA到 App Store Connect
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: "KardexVault"
+    scripts:
+      - name: 下载IPA
+        script: wget https://github.com/EmulateHYY/kardexIPA/releases/download/v1.0.0_2/kardexVault_1.0.0_2.ipa -O KardexVault_1.0.0_2.ipa
+      - name: 上传IPA到ASC（带回执日志）
+        script: app-store-connect publish --path KardexVault_1.0.0_2.ipa
